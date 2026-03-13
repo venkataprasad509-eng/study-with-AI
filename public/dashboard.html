@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Dashboard – StudyAI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="brand-icon">🎓</div>StudyAI</a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="upload.html">Upload</a></li>
+    <li><a href="summary.html">Summary</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="chatbot.html">Chatbot</a></li>
+  </ul>
+  <div class="nav-actions" id="nav-actions">
+    <div class="avatar" id="user-avatar" style="display:none">S</div>
+    <button onclick="logoutUser()" class="btn btn-ghost btn-sm" id="logout-btn" style="display:none">Logout</button>
+    <a href="login.html" class="btn btn-violet btn-sm" id="login-link">Login</a>
+  </div>
+</nav>
+<div class="page-wrapper" style="margin-top:70px">
+  <aside class="sidebar">
+    <div style="padding:0.5rem">
+      <div class="d-flex align-center gap-2 mb-2" style="padding:0.75rem;background:var(--violet-pale);border-radius:var(--radius-sm)">
+        <div class="avatar" id="sidebar-avatar">S</div>
+        <div>
+          <div id="sidebar-name" style="font-size:0.85rem;font-weight:700;color:var(--text-primary)">Student</div>
+          <div style="font-size:0.72rem;color:var(--text-muted)" id="sidebar-email">Not logged in</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="dashboard.html" class="active"><span class="nav-icon">📊</span>Dashboard</a></li>
+        <li><a href="upload.html"><span class="nav-icon">📤</span>Upload Notes</a></li>
+        <li><a href="summary.html"><span class="nav-icon">✨</span>AI Summary</a></li>
+        <li><a href="quiz.html"><span class="nav-icon">🧠</span>Quiz Generator</a></li>
+        <li><a href="chatbot.html"><span class="nav-icon">🤖</span>AI Chatbot</a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2">Quick Actions</div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;padding:0.25rem">
+        <a href="upload.html" class="btn btn-violet btn-sm btn-full">📤 New Upload</a>
+        <a href="quiz.html" class="btn btn-outline-violet btn-sm btn-full">🧠 Start Quiz</a>
+      </div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="section-header d-flex justify-between align-center">
+      <div>
+        <h1 class="section-title">📊 Study Dashboard</h1>
+        <p class="section-subtitle" id="welcome-msg">Track your learning progress and achievements</p>
+      </div>
+      <button onclick="loadDashboard()" class="btn btn-outline-violet btn-sm">🔄 Refresh</button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-value" id="stat-notes">–</div>
+        <div class="stat-label">Notes Uploaded</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="stat-quizzes">–</div>
+        <div class="stat-label">Quizzes Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value" id="stat-score">–</div>
+        <div class="stat-label">Average Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value" id="stat-streak">–</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="card mb-3">
+      <div class="d-flex justify-between align-center mb-1">
+        <h4 style="font-weight:700;color:var(--text-primary)">📈 Overall Progress</h4>
+        <span id="progress-pct" class="badge badge-violet">0%</span>
+      </div>
+      <div class="progress-bar-container" style="height:12px;border-radius:10px">
+        <div class="progress-bar-fill" id="overall-progress" style="width:0%"></div>
+      </div>
+      <p id="progress-msg" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem">Keep studying! Every session brings you closer to your goal.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <!-- Recent Notes -->
+      <div class="card">
+        <div class="d-flex justify-between align-center mb-2">
+          <h4 style="font-weight:700;color:var(--text-primary)">📋 Recent Notes</h4>
+          <a href="upload.html" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div id="recent-notes">
+          <div class="text-center text-muted" style="padding:2rem;font-size:0.88rem">
+            <div style="font-size:2rem;margin-bottom:0.5rem">📤</div>
+            No notes yet. <a href="upload.html" class="text-violet fw-bold">Upload your first note →</a>
+          </div>
+        </div>
+      </div>
+      <!-- Recent Quizzes -->
+      <div class="card">
+        <div class="d-flex justify-between align-center mb-2">
+          <h4 style="font-weight:700;color:var(--text-primary)">🧠 Recent Quizzes</h4>
+          <a href="quiz.html" class="btn btn-ghost btn-sm">Start New →</a>
+        </div>
+        <div id="recent-quizzes">
+          <div class="text-center text-muted" style="padding:2rem;font-size:0.88rem">
+            <div style="font-size:2rem;margin-bottom:0.5rem">🧠</div>
+            No quizzes yet. <a href="quiz.html" class="text-violet fw-bold">Take your first quiz →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start Cards -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.5rem">
+      <a href="upload.html" class="card" style="text-decoration:none;cursor:pointer;text-align:center;padding:1.75rem 1.25rem">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem">📤</div>
+        <h4 style="font-weight:700;margin-bottom:0.3rem">Upload Notes</h4>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Add study materials for AI processing</p>
+      </a>
+      <a href="summary.html" class="card" style="text-decoration:none;cursor:pointer;text-align:center;padding:1.75rem 1.25rem">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem">✨</div>
+        <h4 style="font-weight:700;margin-bottom:0.3rem">Get Summary</h4>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Turn long notes into key points</p>
+      </a>
+      <a href="chatbot.html" class="card" style="text-decoration:none;cursor:pointer;text-align:center;padding:1.75rem 1.25rem">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem">🤖</div>
+        <h4 style="font-weight:700;margin-bottom:0.3rem">Ask AI Tutor</h4>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Get instant answers to your doubts</p>
+      </a>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<style>
+.recent-note-item, .recent-quiz-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.recent-note-item:last-child, .recent-quiz-item:last-child { border-bottom: none; }
+.rni-title { font-weight: 600; color: var(--text-primary); margin-bottom: 0.15rem; }
+.rni-meta { font-size: 0.75rem; color: var(--text-muted); }
+</style>
+</body>
+</html>

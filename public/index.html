@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study Assistant – Your Personal AI Tutor | StudyAI</title>
+  <meta name="description" content="StudyAI helps students study faster with AI-powered note summarization, automatic quiz generation, instant doubt solving, and progress tracking." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="brand-icon">🎓</div>
+    StudyAI
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-ghost btn-sm" id="btn-login">Login</a>
+    <a href="register.html" class="btn btn-violet btn-sm" id="btn-register">Register</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home">Home</a>
+  <a href="#features">Features</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="#contact">Contact</a>
+  <a href="login.html" class="btn btn-outline-violet btn-full">Login</a>
+  <a href="register.html" class="btn btn-violet btn-full">Register</a>
+</div>
+
+<!-- ═══ HERO SECTION ══════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <span class="badge badge-violet">🚀 AI-Powered Learning Platform</span>
+    </div>
+    <h1 class="hero-title fade-up" style="animation-delay:0.1s">
+      AI Study Assistant –<br/>
+      <span class="gradient-text">Your Personal AI Tutor</span>
+    </h1>
+    <p class="hero-desc fade-up" style="animation-delay:0.2s">
+      Study smarter, not harder. Upload your notes, get instant AI summaries,<br/>
+      practice with auto-generated quizzes, and get answers from our AI chatbot.
+    </p>
+    <div class="hero-actions fade-up" style="animation-delay:0.3s">
+      <a href="register.html" class="btn btn-violet btn-lg hero-cta">
+        🎯 Get Started Free
+      </a>
+      <a href="#features" class="btn btn-outline-violet btn-lg">
+        Explore Features ↓
+      </a>
+    </div>
+    <div class="hero-stats fade-up" style="animation-delay:0.4s">
+      <div class="hero-stat"><span class="hero-stat-val">10K+</span><span>Students</span></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span class="hero-stat-val">50K+</span><span>Notes Analyzed</span></div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat"><span class="hero-stat-val">98%</span><span>Satisfaction</span></div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="animation-delay:0.5s">
+    <div class="hero-card-group">
+      <div class="floating-card card-upload">
+        <div class="fc-icon">📄</div>
+        <div class="fc-text">
+          <div class="fc-title">Notes Uploaded</div>
+          <div class="fc-val">Physics_Chapter5.pdf</div>
+        </div>
+        <div class="fc-check">✅</div>
+      </div>
+      <div class="floating-card card-summary active-card">
+        <div class="fc-icon">✨</div>
+        <div class="fc-text">
+          <div class="fc-title">AI Summary Generated</div>
+          <div class="fc-val">3 key points, 2 min read</div>
+        </div>
+      </div>
+      <div class="floating-card card-quiz">
+        <div class="fc-icon">🧠</div>
+        <div class="fc-text">
+          <div class="fc-title">Quiz Ready!</div>
+          <div class="fc-val">8 questions generated</div>
+        </div>
+        <div class="fc-badge">New</div>
+      </div>
+      <div class="floating-card card-score">
+        <div class="fc-icon">🏆</div>
+        <div class="fc-text">
+          <div class="fc-title">Quiz Score</div>
+          <div class="fc-val">85% – Great work! 🎉</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#features" class="scroll-indicator">
+    <div class="scroll-dot"></div>
+  </a>
+</section>
+
+<!-- ═══ FEATURES SECTION ══════════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-label">Platform Features</span>
+      <h2 class="section-h2">Everything You Need to <span class="gradient-text">Study Smarter</span></h2>
+      <p class="section-p">A comprehensive AI toolkit designed to supercharge your learning experience</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card" style="--delay:0s">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)">📤</div>
+        <h3>Upload Notes or PDF</h3>
+        <p>Easily upload your study materials — lecture notes, textbooks, and PDFs. Our system reads the content and intelligently prepares it for AI processing, supporting multiple file formats.</p>
+        <a href="upload.html" class="feature-link">Try it <span>→</span></a>
+      </div>
+
+      <div class="feature-card" style="--delay:0.1s">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#6d28d9,#7c3aed)">✨</div>
+        <h3>AI Text Summarization</h3>
+        <p>Transform lengthy study materials into concise, easy-to-understand summaries. Our AI identifies key concepts, extracts important points, and organizes information for rapid comprehension.</p>
+        <a href="summary.html" class="feature-link">Try it <span>→</span></a>
+      </div>
+
+      <div class="feature-card" style="--delay:0.2s">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#5b21b6,#6d28d9)">🧠</div>
+        <h3>Automatic Quiz Generation</h3>
+        <p>The system auto-generates MCQs and short-answer questions from your notes. Practice, test your understanding, and identify knowledge gaps — all powered by intelligent AI analysis.</p>
+        <a href="quiz.html" class="feature-link">Try it <span>→</span></a>
+      </div>
+
+      <div class="feature-card" style="--delay:0.3s">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">🤖</div>
+        <h3>AI Doubt Solving Chatbot</h3>
+        <p>Ask any subject-related question and get instant, detailed explanations from our AI tutor. Available 24/7, it understands context from your uploaded notes for personalized answers.</p>
+        <a href="chatbot.html" class="feature-link">Try it <span>→</span></a>
+      </div>
+
+      <div class="feature-card" style="--delay:0.4s">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#8b5cf6,#c4b5fd)">📊</div>
+        <h3>Study Progress Dashboard</h3>
+        <p>Track your learning journey with detailed statistics — notes uploaded, quizzes completed, average scores, and study streaks. Visualize your progress and stay motivated.</p>
+        <a href="dashboard.html" class="feature-link">Try it <span>→</span></a>
+      </div>
+
+      <div class="feature-card feature-card-cta" style="--delay:0.5s">
+        <div class="feature-icon">🎯</div>
+        <h3>Personalized Learning Path</h3>
+        <p>Based on your quiz performance and study patterns, StudyAI suggests what to focus on next, ensuring efficient and targeted revision for upcoming exams.</p>
+        <a href="register.html" class="btn btn-violet mt-2">Start Learning Free →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS SECTION ══════════════════════════════════ -->
+<section class="how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-label">The Process</span>
+      <h2 class="section-h2">How the System <span class="gradient-text">Works</span></h2>
+      <p class="section-p">From upload to mastery in 5 simple steps</p>
+    </div>
+    <div class="steps-container">
+      <div class="steps-line"></div>
+      <div class="steps-grid">
+
+        <div class="step-item">
+          <div class="step-number">01</div>
+          <div class="step-card">
+            <div class="step-icon">📤</div>
+            <h3>Upload Your Notes</h3>
+            <p>Upload your lecture notes, textbooks, or PDF study materials through the intuitive upload interface.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-number">02</div>
+          <div class="step-card">
+            <div class="step-icon">⚙️</div>
+            <h3>AI Text Extraction</h3>
+            <p>The backend reads and extracts all text from your document, making it ready for intelligent processing.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-number">03</div>
+          <div class="step-card">
+            <div class="step-icon">✨</div>
+            <h3>Summary & Quiz Generation</h3>
+            <p>Our AI generates concise summaries and auto-creates quiz questions from your study content.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-number">04</div>
+          <div class="step-card">
+            <div class="step-icon">🤖</div>
+            <h3>Ask Your AI Tutor</h3>
+            <p>Interact with the AI chatbot to ask doubts and get instant, contextual explanations any time.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-number">05</div>
+          <div class="step-card">
+            <div class="step-icon">📊</div>
+            <h3>Track Your Progress</h3>
+            <p>The dashboard tracks all your study activity, quiz scores, and learning streaks automatically.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BENEFITS SECTION ══════════════════════════════════════ -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="benefits-inner">
+      <div class="benefits-text">
+        <span class="section-label">Why StudyAI?</span>
+        <h2 class="section-h2">Study Smarter, Not <span class="gradient-text">Harder</span></h2>
+        <p class="section-p" style="text-align:left">StudyAI revolutionizes how students learn by combining the power of AI with personalized study tools.</p>
+        <div class="benefits-list">
+          <div class="benefit-item">
+            <div class="benefit-icon">⏱️</div>
+            <div>
+              <h4>Saves Study Time</h4>
+              <p>Get AI summaries in seconds instead of spending hours re-reading textbooks. Focus on what matters most.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">💡</div>
+            <div>
+              <h4>Improves Understanding</h4>
+              <p>AI-generated summaries highlight key concepts, helping you build a stronger foundation of knowledge.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🤖</div>
+            <div>
+              <h4>Instant Doubt Solving</h4>
+              <p>No need to wait for a tutor. Get answers to your questions 24/7 with our always-available AI chatbot.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🎯</div>
+            <div>
+              <h4>Exam Preparation</h4>
+              <p>Practice with AI-generated quizzes tailored to your own notes for highly targeted exam preparation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-visual">
+        <div class="score-display">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120" width="140" height="140">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#ede9fe" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="url(#grad)" stroke-width="10"
+                stroke-dasharray="264" stroke-dashoffset="40" stroke-linecap="round"
+                transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7c3aed"/>
+                  <stop offset="100%" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="score-text"><span>85%</span><small>Avg Score</small></div>
+          </div>
+          <div class="score-stats">
+            <div class="score-stat"><span>📚</span><strong>142</strong><small>Notes</small></div>
+            <div class="score-stat"><span>✅</span><strong>89</strong><small>Quizzes</small></div>
+            <div class="score-stat"><span>🔥</span><strong>14</strong><small>Day Streak</small></div>
+          </div>
+          <div class="score-recent">
+            <div class="recent-label">Recent Quiz Results</div>
+            <div class="quiz-result"><span>Mathematics Ch.4</span><span class="badge badge-success">92%</span></div>
+            <div class="quiz-result"><span>Physics Wave Theory</span><span class="badge badge-violet">78%</span></div>
+            <div class="quiz-result"><span>Chemistry Bonding</span><span class="badge badge-success">88%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA SECTION ═══════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-blob"></div>
+      <h2 class="cta-title">Ready to <span class="gradient-text-white">Transform</span> Your Study Game?</h2>
+      <p class="cta-desc">Join thousands of students who are already studying smarter with AI. It's completely free to get started!</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-lg cta-btn-primary">🚀 Start Studying with AI</a>
+        <a href="login.html" class="btn btn-lg cta-btn-secondary">Already have an account? Login</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:1rem">
+          <div class="brand-icon">🎓</div>
+          StudyAI
+        </div>
+        <p>The AI-powered study assistant that helps students learn faster, understand deeper, and achieve more with intelligent technology.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">💼</a>
+          <a href="#" class="social-btn">📸</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">🏠 Home</a></li>
+          <li><a href="#features">⭐ Features</a></li>
+          <li><a href="login.html">🔐 Login</a></li>
+          <li><a href="register.html">📝 Register</a></li>
+          <li><a href="dashboard.html">📊 Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Platform</h4>
+        <ul class="footer-links">
+          <li><a href="upload.html">📤 Upload Notes</a></li>
+          <li><a href="summary.html">✨ AI Summaries</a></li>
+          <li><a href="quiz.html">🧠 Quiz Generator</a></li>
+          <li><a href="chatbot.html">🤖 AI Chatbot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact Us</h4>
+        <div class="footer-contact">
+          <p>📧 support@studyai.com</p>
+          <p>🌐 www.studyai.com</p>
+          <p>🕐 Available 24/7</p>
+          <p>📍 Online Platform</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 StudyAI – AI Study Assistant Platform. Built for students, by educators.</p>
+      <p>Powered by Firebase & Node.js</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Toast Container ─── -->
+<div id="toast-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

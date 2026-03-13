@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Notes – StudyAI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="brand-icon">🎓</div>StudyAI</a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="upload.html" class="active">Upload</a></li>
+    <li><a href="summary.html">Summary</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="chatbot.html">Chatbot</a></li>
+  </ul>
+  <div class="nav-actions" id="nav-actions">
+    <a href="login.html" class="btn btn-violet btn-sm">Login</a>
+  </div>
+</nav>
+<div class="page-wrapper" style="margin-top:70px">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div style="padding:0 0.5rem">
+      <div class="section-label" style="display:block;margin-bottom:0.5rem">Navigation</div>
+      <ul class="sidebar-nav">
+        <li><a href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a></li>
+        <li><a href="upload.html" class="active"><span class="nav-icon">📤</span>Upload Notes</a></li>
+        <li><a href="summary.html"><span class="nav-icon">✨</span>AI Summary</a></li>
+        <li><a href="quiz.html"><span class="nav-icon">🧠</span>Quiz</a></li>
+        <li><a href="chatbot.html"><span class="nav-icon">🤖</span>AI Chatbot</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="section-header">
+      <h1 class="section-title">📤 Upload Study Notes</h1>
+      <p class="section-subtitle">Upload your notes or PDFs and let AI help you study smarter</p>
+    </div>
+    <div id="alert-area"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <!-- Upload File Card -->
+      <div class="card">
+        <h3 style="font-weight:700;margin-bottom:1.25rem;color:var(--text-primary)">📁 Upload File (PDF/TXT)</h3>
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+          <div class="dz-icon">☁️</div>
+          <div class="dz-title">Drop your file here</div>
+          <div class="dz-sub">or click to browse files</div>
+          <div class="dz-types">Supported: PDF, TXT (max 10MB)</div>
+        </div>
+        <input type="file" id="file-input" accept=".pdf,.txt" style="display:none"/>
+        <div id="file-preview" class="hidden" style="margin-top:1rem"></div>
+        <div class="form-group mt-2">
+          <label class="form-label">Note Title</label>
+          <input type="text" id="file-title" class="form-control" placeholder="e.g. Physics Chapter 5 - Wave Theory"/>
+        </div>
+        <button id="upload-file-btn" class="btn btn-violet btn-full btn-lg" onclick="uploadFile()">
+          📤 Upload & Process
+        </button>
+      </div>
+      <!-- Text Input Card -->
+      <div class="card">
+        <h3 style="font-weight:700;margin-bottom:1.25rem;color:var(--text-primary)">✏️ Paste Text Notes</h3>
+        <div class="form-group">
+          <label class="form-label">Note Title</label>
+          <input type="text" id="text-title" class="form-control" placeholder="e.g. Chemistry Organic Compounds"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Notes Content</label>
+          <textarea id="text-content" class="form-control" style="min-height:200px" placeholder="Paste your study notes here. The more text you provide, the better the AI summary and quiz questions will be..."></textarea>
+        </div>
+        <div id="word-count" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">0 words</div>
+        <button id="upload-text-btn" class="btn btn-violet btn-full btn-lg" onclick="uploadText()">
+          ✨ Process Notes
+        </button>
+      </div>
+    </div>
+    <!-- Recent Notes -->
+    <div class="card mt-3" id="recent-notes-card">
+      <div class="d-flex justify-between align-center mb-2">
+        <h3 style="font-weight:700;color:var(--text-primary)">📋 Your Notes</h3>
+        <button class="btn btn-outline-violet btn-sm" onclick="loadNotes()">🔄 Refresh</button>
+      </div>
+      <div id="notes-list">
+        <div class="text-center text-muted" style="padding:2rem">Loading your notes...</div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/upload.js"></script>
+
+<style>
+.dropzone {
+  border: 2px dashed #c4b5fd;
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--violet-pale);
+}
+.dropzone:hover, .dropzone.drag-over { border-color: var(--violet-primary); background: #ede9fe; }
+.dz-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+.dz-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem; }
+.dz-sub { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+.dz-types { font-size: 0.78rem; color: var(--text-muted); background: white; display: inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; }
+.note-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 0.6rem;
+  transition: all var(--transition-fast);
+}
+.note-item:hover { border-color: var(--violet-primary); background: var(--violet-pale); }
+.note-info { display: flex; align-items: center; gap: 0.75rem; }
+.note-icon { font-size: 1.3rem; }
+.note-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.note-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+.note-actions { display: flex; gap: 0.5rem; }
+</style>
+</body>
+</html>

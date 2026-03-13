@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – StudyAI</title>
+  <meta name="description" content="Create your free StudyAI account and start studying smarter with AI."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="brand-icon">🎓</div>StudyAI</a>
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-outline-violet btn-sm">Login</a>
+  </div>
+</nav>
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card fade-up">
+      <div class="auth-logo">
+        <div class="logo-icon">🚀</div>
+        <h1>Join StudyAI</h1>
+        <p>Create your free account and start learning with AI</p>
+      </div>
+      <div id="alert-box"></div>
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Your full name" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="student@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Minimum 6 characters" required minlength="6"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" id="confirm-password" class="form-control" placeholder="Repeat password" required/>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:flex-start;gap:0.6rem;font-size:0.84rem;cursor:pointer;line-height:1.5;">
+            <input type="checkbox" id="terms" required style="margin-top:3px"/> 
+            I agree to the <a href="#" class="text-violet fw-bold" style="margin:0 4px">Terms of Service</a> and <a href="#" class="text-violet fw-bold" style="margin:0 4px">Privacy Policy</a>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-violet btn-full btn-lg" id="register-btn">
+          🎓 Create Free Account
+        </button>
+      </form>
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in here →</a>
+      </div>
+      <div style="margin-top:1.5rem;background:var(--violet-pale);border-radius:var(--radius-sm);padding:1rem;font-size:0.82rem;color:var(--violet-secondary);">
+        ✅ Free forever &nbsp;•&nbsp; ✅ No credit card &nbsp;•&nbsp; ✅ AI-powered tools
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('register-btn');
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm-password').value;
+    if (password !== confirm) { showAlert('Passwords do not match!', 'danger'); return; }
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner spinner-sm" style="border-top-color:white"></div> Creating account...';
+    try {
+      const user = await registerUser(name, email, password);
+      await fetch('/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, uid: user.uid })
+      });
+      showToast('Account created! Welcome to StudyAI! 🎉', 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 1500);
+    } catch(err) {
+      showAlert(getFirebaseError(err.code), 'danger');
+      btn.disabled = false;
+      btn.innerHTML = '🎓 Create Free Account';
+    }
+  });
+  function showAlert(msg, type) {
+    document.getElementById('alert-box').innerHTML = `<div class="alert alert-${type}">⚠️ ${msg}</div>`;
+  }
+</script>
+</body>
+</html>

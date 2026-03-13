@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Generator – StudyAI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="brand-icon">🎓</div>StudyAI</a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="upload.html">Upload</a></li>
+    <li><a href="summary.html">Summary</a></li>
+    <li><a href="quiz.html" class="active">Quiz</a></li>
+    <li><a href="chatbot.html">Chatbot</a></li>
+  </ul>
+  <div class="nav-actions"><a href="login.html" class="btn btn-violet btn-sm">Login</a></div>
+</nav>
+<div class="page-wrapper" style="margin-top:70px">
+  <aside class="sidebar">
+    <ul class="sidebar-nav" style="margin-top:0.5rem">
+      <li><a href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a></li>
+      <li><a href="upload.html"><span class="nav-icon">📤</span>Upload Notes</a></li>
+      <li><a href="summary.html"><span class="nav-icon">✨</span>AI Summary</a></li>
+      <li><a href="quiz.html" class="active"><span class="nav-icon">🧠</span>Quiz</a></li>
+      <li><a href="chatbot.html"><span class="nav-icon">🤖</span>AI Chatbot</a></li>
+    </ul>
+  </aside>
+  <main class="main-content">
+    <div class="section-header">
+      <h1 class="section-title">🧠 Auto Quiz Generator</h1>
+      <p class="section-subtitle">Generate quizzes from your notes and test your knowledge</p>
+    </div>
+
+    <!-- Quiz Setup -->
+    <div id="quiz-setup" class="card mb-3">
+      <h3 style="font-weight:700;margin-bottom:1.25rem">⚙️ Quiz Setup</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+        <div class="form-group">
+          <label class="form-label">Select from uploaded notes</label>
+          <select id="note-select" class="form-control"><option value="">-- Select a note --</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Or paste text directly</label>
+          <textarea id="text-input" class="form-control" style="min-height:80px" placeholder="Paste content to generate quiz from..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-violet btn-lg" onclick="generateQuiz()" id="gen-btn">
+        🧠 Generate Quiz
+      </button>
+    </div>
+
+    <!-- Quiz Questions -->
+    <div id="quiz-area" class="hidden">
+      <div class="d-flex justify-between align-center mb-2">
+        <h3 style="font-weight:700;color:var(--text-primary)">📝 Quiz Questions</h3>
+        <div class="d-flex align-center gap-2">
+          <div id="quiz-progress-info" style="font-size:0.85rem;color:var(--text-muted)">Question 1 of 8</div>
+          <div class="progress-bar-container" style="width:150px"><div class="progress-bar-fill" id="quiz-progress" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div id="questions-container"></div>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-violet btn-lg" onclick="submitQuiz()" id="submit-btn" style="display:none">
+          ✅ Submit Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="quiz-results" class="hidden">
+      <div class="card" style="text-align:center;padding:3rem 2rem">
+        <div style="font-size:4rem;margin-bottom:1rem" id="result-emoji">🏆</div>
+        <h2 id="result-score" style="font-size:3rem;font-weight:800;color:var(--violet-primary);font-family:'Poppins',sans-serif">0%</h2>
+        <p id="result-msg" style="font-size:1.1rem;color:var(--text-secondary);margin-bottom:2rem"></p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem">
+          <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="correct-count">0</div><div class="stat-label">Correct</div></div>
+          <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-value" id="wrong-count">0</div><div class="stat-label">Wrong</div></div>
+          <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value" id="total-count">0</div><div class="stat-label">Total</div></div>
+        </div>
+        <div id="result-details" style="text-align:left;margin-bottom:2rem"></div>
+        <div class="d-flex gap-2" style="justify-content:center">
+          <button onclick="restartQuiz()" class="btn btn-violet btn-lg">🔄 Try Again</button>
+          <a href="chatbot.html" class="btn btn-outline-violet btn-lg">🤖 Ask Doubts</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<style>
+.question-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.question-card.answered { border-left: 4px solid var(--violet-primary); }
+.question-num { font-size: 0.78rem; font-weight: 700; color: var(--violet-primary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.question-text { font-size: 0.97rem; font-weight: 600; color: var(--text-primary); margin-bottom: 1.25rem; line-height: 1.6; }
+.option-grid { display: flex; flex-direction: column; gap: 0.6rem; }
+.option-btn {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-primary);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+.option-btn:hover { border-color: var(--violet-primary); background: var(--violet-pale); color: var(--violet-primary); }
+.option-btn.selected { border-color: var(--violet-primary); background: var(--violet-pale); color: var(--violet-primary); }
+.option-btn.correct { border-color: var(--success); background: #ecfdf5; color: #065f46; }
+.option-btn.wrong { border-color: var(--danger); background: #fef2f2; color: #991b1b; }
+.option-label { width: 28px; height: 28px; border-radius: 50%; background: var(--violet-pale); color: var(--violet-primary); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+.explanation-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--violet-pale);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--violet-secondary);
+  display: none;
+}
+.result-detail-item {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+}
+.result-detail-item.correct-item { border-left: 4px solid var(--success); }
+.result-detail-item.wrong-item { border-left: 4px solid var(--danger); }
+</style>
+</body>
+</html>

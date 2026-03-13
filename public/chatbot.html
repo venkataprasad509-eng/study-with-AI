@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Chatbot – StudyAI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="brand-icon">🎓</div>StudyAI</a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="upload.html">Upload</a></li>
+    <li><a href="summary.html">Summary</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="chatbot.html" class="active">Chatbot</a></li>
+  </ul>
+  <div class="nav-actions"><a href="login.html" class="btn btn-violet btn-sm">Login</a></div>
+</nav>
+<div class="page-wrapper" style="margin-top:70px">
+  <aside class="sidebar">
+    <ul class="sidebar-nav" style="margin-top:0.5rem">
+      <li><a href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a></li>
+      <li><a href="upload.html"><span class="nav-icon">📤</span>Upload Notes</a></li>
+      <li><a href="summary.html"><span class="nav-icon">✨</span>AI Summary</a></li>
+      <li><a href="quiz.html"><span class="nav-icon">🧠</span>Quiz</a></li>
+      <li><a href="chatbot.html" class="active"><span class="nav-icon">🤖</span>AI Chatbot</a></li>
+    </ul>
+    <div style="padding:1rem;margin-top:1rem">
+      <div class="sidebar-section-label">Context Note</div>
+      <select id="context-note" class="form-control" style="font-size:0.82rem">
+        <option value="">No note selected (general)</option>
+      </select>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem">Select a note for context-aware answers</p>
+    </div>
+    <div style="padding:1rem;border-top:1px solid var(--border);margin-top:0.5rem">
+      <div class="sidebar-section-label">Quick Questions</div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem">
+        <button onclick="askQuick(this)" class="btn btn-ghost btn-sm" style="text-align:left;font-size:0.78rem">What is this chapter about?</button>
+        <button onclick="askQuick(this)" class="btn btn-ghost btn-sm" style="text-align:left;font-size:0.78rem">Summarize the key points</button>
+        <button onclick="askQuick(this)" class="btn btn-ghost btn-sm" style="text-align:left;font-size:0.78rem">Give me an example</button>
+        <button onclick="askQuick(this)" class="btn btn-ghost btn-sm" style="text-align:left;font-size:0.78rem">What should I study next?</button>
+      </div>
+    </div>
+  </aside>
+  <main class="main-content" style="display:flex;flex-direction:column;height:calc(100vh - 70px)">
+    <div class="section-header">
+      <h1 class="section-title">🤖 AI Study Chatbot</h1>
+      <p class="section-subtitle">Ask any study question and get instant AI-powered answers</p>
+    </div>
+    <!-- Chat Window -->
+    <div id="chat-window" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1rem;padding-bottom:1rem;min-height:350px;max-height:calc(100vh - 300px)">
+      <!-- Welcome message -->
+      <div class="msg-row ai-row">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble ai-bubble">
+          <p>👋 Hello! I'm your AI Study Assistant. I can help you:</p>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;line-height:2">
+            <li>📚 Explain concepts from your notes</li>
+            <li>❓ Answer subject-specific questions</li>
+            <li>💡 Clarify doubts instantly</li>
+            <li>🧠 Suggest study strategies</li>
+          </ul>
+          <p style="margin-top:0.75rem">Select a note from the sidebar for context-aware answers, then ask me anything! 💪</p>
+        </div>
+      </div>
+    </div>
+    <!-- Input Bar -->
+    <div class="chat-input-bar">
+      <div class="chat-input-wrapper">
+        <textarea id="chat-input" class="chat-input" placeholder="Ask me anything about your study material... (Press Enter to send)" rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+        <button id="send-btn" onclick="sendMessage()" class="send-btn" title="Send message">
+          <span class="send-icon">➤</span>
+        </button>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;text-align:center">
+        Press <kbd style="background:var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem">Enter</kbd> to send · <kbd style="background:var(--border);padding:1px 5px;border-radius:3px;font-size:0.7rem">Shift+Enter</kbd> for new line
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chatbot.js"></script>
+<style>
+.msg-row { display: flex; gap: 0.75rem; align-items: flex-start; animation: fadeUp 0.3s ease; max-width: 85%; }
+.ai-row { align-self: flex-start; }
+.user-row { align-self: flex-end; flex-direction: row-reverse; }
+.msg-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; background: var(--violet-pale); }
+.user-avatar { background: linear-gradient(135deg, var(--violet-primary), var(--violet-light)); }
+.msg-bubble { padding: 0.9rem 1.1rem; border-radius: 1.1rem; font-size: 0.9rem; line-height: 1.7; }
+.ai-bubble { background: white; border: 1px solid var(--border); border-top-left-radius: 4px; color: var(--text-primary); box-shadow: var(--shadow-sm); }
+.user-bubble { background: linear-gradient(135deg, var(--violet-primary), var(--violet-secondary)); color: white; border-top-right-radius: 4px; }
+.msg-time { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem; }
+.typing-indicator { display: flex; gap: 4px; padding: 1rem; }
+.typing-dot { width: 8px; height: 8px; background: var(--violet-primary); border-radius: 50%; animation: typingBounce 1.2s ease infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-8px); } }
+.chat-input-bar { padding: 1rem; background: white; border-top: 1px solid var(--border); margin: 0 -2rem -2rem; }
+.chat-input-wrapper { display: flex; gap: 0.75rem; align-items: flex-end; }
+.chat-input {
+  flex: 1; padding: 0.85rem 1.1rem; border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); font-size: 0.93rem; resize: none;
+  max-height: 130px; overflow-y: auto; font-family: inherit;
+  background: var(--bg-primary); color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+.chat-input:focus { border-color: var(--violet-primary); outline: none; box-shadow: 0 0 0 3px var(--violet-glow); }
+.send-btn {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-primary), var(--violet-secondary));
+  color: white; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 15px rgba(124,58,237,0.35); transition: all var(--transition-fast); flex-shrink: 0;
+}
+.send-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(124,58,237,0.5); }
+.send-btn:disabled { opacity: 0.5; transform: none; }
+.source-badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 100px; margin-top: 0.5rem; }
+.source-notes { background: #ecfdf5; color: #065f46; }
+.source-ai { background: var(--violet-pale); color: var(--violet-secondary); }
+</style>
+</body>
+</html>
