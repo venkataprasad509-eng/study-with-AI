@@ -19,7 +19,7 @@ async function loadNotesList() {
   const sel = document.getElementById('note-select');
   if (!sel) return;
   try {
-    const res = await fetch(`/notes?userId=${getCurrentUserId()}`);
+    const res = await fetch(`${window.API_BASE}/notes?userId=${getCurrentUserId()}`);
     const data = await res.json();
     if (data.success) {
       sel.innerHTML = '<option value="">-- Select a saved note --</option>';
@@ -41,7 +41,7 @@ async function generateQuiz() {
     const body = { userId: getCurrentUserId() };
     if (noteId) body.noteId = noteId;
     if (text) body.text = text;
-    const res = await fetch('/generate-quiz', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await fetch(`${window.API_BASE}/generate-quiz`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await res.json();
     if (data.success && data.questions.length > 0) {
       currentQuiz = data.questions;
@@ -109,7 +109,7 @@ async function submitQuiz() {
   btn.disabled = true;
   btn.innerHTML = '<div class="spinner spinner-sm" style="border-top-color:white"></div> Submitting...';
   try {
-    const res = await fetch('/submit-quiz', {
+    const res = await fetch(`${window.API_BASE}/submit-quiz`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ quizId, answers: userAnswers, userId: getCurrentUserId() })

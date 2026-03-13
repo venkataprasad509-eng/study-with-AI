@@ -8,6 +8,16 @@ window.registerUser = async (name, email, password) => {
   localStorage.setItem('userName', name);
   localStorage.setItem('userEmail', email);
   localStorage.setItem('userId', cred.user.uid);
+  
+  // Sync with backend
+  try {
+    await fetch(`${window.API_BASE}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: cred.user.uid, email, name })
+    });
+  } catch(e) { console.error('Backend sync failed:', e); }
+
   return cred.user;
 };
 

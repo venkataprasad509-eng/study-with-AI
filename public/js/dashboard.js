@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function loadDashboard() {
   const userId = window.getCurrentUserId ? getCurrentUserId() : (localStorage.getItem('userId') || 'anonymous');
   try {
-    const res = await fetch(`/progress?userId=${userId}`);
+    const res = await fetch(`${window.API_BASE}/progress?userId=${userId}`);
     const data = await res.json();
     if (data.success) renderDashboard(data);
     else throw new Error(data.error);

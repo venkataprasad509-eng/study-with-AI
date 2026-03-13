@@ -69,7 +69,7 @@ async function uploadFile() {
     formData.append('title', title || file.name);
     formData.append('userId', getCurrentUserId());
 
-    const res = await fetch('/upload', { method: 'POST', body: formData });
+    const res = await fetch(`${window.API_BASE}/upload`, { method: 'POST', body: formData });
     
     let data;
     const contentType = res.headers.get('content-type');
@@ -110,7 +110,7 @@ async function uploadText() {
   btn.innerHTML = '<div class="spinner spinner-sm" style="border-top-color:white"></div> Processing...';
 
   try {
-    const res = await fetch('/upload', {
+    const res = await fetch(`${window.API_BASE}/upload`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content, title: title || 'My Notes', userId: getCurrentUserId() })
@@ -149,7 +149,7 @@ async function loadNotes() {
   if (!list) return;
   const userId = getCurrentUserId();
   try {
-    const res = await fetch(`/notes?userId=${userId}`);
+    const res = await fetch(`${window.API_BASE}/notes?userId=${userId}`);
     const data = await res.json();
     if (data.success && data.notes.length > 0) {
       list.innerHTML = data.notes.map(n => `

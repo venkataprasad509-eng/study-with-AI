@@ -1,7 +1,14 @@
 // ═══════════════════════════════════════════════════
-//   Firebase Client Configuration (Compat SDK)
-//   Loaded via CDN script tags in HTML
+//   Firebase Client Configuration & API Setup
 // ═══════════════════════════════════════════════════
+
+// Set the API Base URL. 
+// If we're on a live server (port 5500/etc), we point to the Node backend (port 3000).
+window.API_BASE = (window.location.port !== '3000' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+  ? 'http://localhost:3000'
+  : ''; 
+
+console.log(`📡 API Base set to: ${window.API_BASE || '(current host)'}`);
 
 // This file is loaded AFTER the Firebase compat CDN scripts
 // CDN scripts added in each HTML page via:

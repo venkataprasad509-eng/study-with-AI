@@ -16,7 +16,7 @@ async function loadContextNotes() {
   const sel = document.getElementById('context-note');
   if (!sel) return;
   try {
-    const res = await fetch(`/notes?userId=${getCurrentUserId()}`);
+    const res = await fetch(`${window.API_BASE}/notes?userId=${getCurrentUserId()}`);
     const data = await res.json();
     if (data.success) {
       sel.innerHTML = '<option value="">No note selected (general Q&A)</option>';
@@ -38,7 +38,7 @@ async function sendMessage() {
   document.getElementById('send-btn').disabled = true;
 
   try {
-    const res = await fetch('/chat', {
+    const res = await fetch(`${window.API_BASE}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: msg, userId: getCurrentUserId(), noteId: noteId || undefined })

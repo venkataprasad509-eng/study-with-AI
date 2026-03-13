@@ -17,7 +17,7 @@ async function loadNotesList() {
   const sel = document.getElementById('note-select');
   if (!sel) return;
   try {
-    const res = await fetch(`/notes?userId=${getCurrentUserId()}`);
+    const res = await fetch(`${window.API_BASE}/notes?userId=${getCurrentUserId()}`);
     const data = await res.json();
     if (data.success) {
       sel.innerHTML = '<option value="">-- Select a saved note --</option>';
@@ -53,7 +53,7 @@ async function generateSummary() {
     if (noteId) body.noteId = noteId;
     if (text) body.text = text;
 
-    const res = await fetch('/summarize', {
+    const res = await fetch(`${window.API_BASE}/summarize`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)

@@ -19,6 +19,7 @@ let useMongoDB = false;
 
 // ─── Database Initialization ────────────────────────────────
 async function initDatabases() {
+  console.log('⏳ Initializing databases...');
   // 1. Try Firebase Firestore
   try {
     admin = require('firebase-admin');
@@ -38,6 +39,8 @@ async function initDatabases() {
       if (fs.existsSync(absolutePath)) {
         config.credential = admin.credential.cert(require(absolutePath));
         console.log(`📂 Using Firebase service account from: ${serviceAccountPath}`);
+      } else {
+        console.warn(`⚠️  Service account file not found at: ${absolutePath}`);
       }
     }
 
@@ -64,7 +67,6 @@ async function initDatabases() {
     console.log('💡 Running in memory-mode. Data will not persist.');
   }
 }
-initDatabases();
 
 // ─── In-Memory Fallback Store ─────────────────────────────────
 const memStore = {
@@ -328,38 +330,64 @@ app.post('/upload', upload.single('file'), async (req, res) => {
   try {
     const { userId, title } = req.body;
     let content = '';
+    console.log(`📥 Upload started for user: ${userId || 'anonymous'}, title: ${title}`);
+
     if (req.file) {
       const filePath = req.file.path;
       const ext = path.extname(req.file.originalname).toLowerCase();
+      console.log(`📂 Processing file: ${req.file.originalname} (${ext})`);
+
       if (ext === '.pdf') {
         try {
           const pdfParse = require('pdf-parse');
           const dataBuffer = fs.readFileSync(filePath);
           const pdfData = await pdfParse(dataBuffer);
           content = pdfData.text;
+          console.log(`✅ PDF extracted: ${content.length} characters`);
         } catch(e) {
+          console.error(`❌ PDF Extraction failed:`, e.message);
           content = `PDF uploaded: ${req.file.originalname}. Processing complete.`;
         }
       } else if (ext === '.txt') {
         content = fs.readFileSync(filePath, 'utf8');
+        console.log(`✅ Text extracted: ${content.length} characters`);
       } else {
         content = req.body.content || `File: ${req.file.originalname}`;
       }
       try { fs.unlinkSync(filePath); } catch(e) {}
     } else if (req.body.content) {
       content = req.body.content;
+      console.log(`📝 Processed raw text input: ${content.length} characters`);
     }
+
+    if (!content || content.length < 10) {
+      console.warn('⚠️  Content is too short or empty.');
+    }
+
     const cleanContent = extractTextFromContent(content);
+    if (!cleanContent) {
+      console.warn('⚠️  Extracted content is empty.');
+    }
+
     const noteId = uuidv4();
+    const wordsArray = cleanContent.split(/\s+/).filter(w => w.length > 0);
     const noteData = {
       id: noteId, userId: userId || 'anonymous',
       title: title || 'Untitled Note', content: cleanContent,
-      wordCount: cleanContent.split(' ').length,
+      wordCount: wordsArray.length,
       fileName: req.file ? req.file.originalname : 'text-input',
       uploadedAt: new Date().toISOString()
     };
+
+    console.log(`💾 Saving note to ${useFirestore ? 'Firestore' : (useMongoDB ? 'MongoDB' : 'Memory')}: ${noteId}`);
     await dbSet('notes', noteId, noteData);
-    try { await dbIncrement('progress', userId || 'anonymous', 'notesUploaded'); } catch(e) {}
+    
+    try { 
+      await dbIncrement('progress', userId || 'anonymous', 'notesUploaded'); 
+    } catch(e) {
+      console.error('❌ Failed to update progress:', e.message);
+    }
+
     res.json({ success: true, noteId, message: 'Notes uploaded!', wordCount: noteData.wordCount });
   } catch(err) {
     console.error('❌ Upload error:', err);
@@ -378,7 +406,12 @@ app.post('/summarize', async (req, res) => {
       const note = await dbGet('notes', noteId);
       if (note) text = note.content;
     }
-    if (!text) return res.status(400).json({ success: false, error: 'No text provided' });
+    if (!text || text.trim().length < 20) {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'Note content is too short for AI analysis. Please upload more detailed notes.' 
+      });
+    }
     const summaryData = generateSummary(text);
     const summaryId = uuidv4();
     await dbSet('summaries', summaryId, { id: summaryId, noteId: noteId || null, userId: userId || 'anonymous', ...summaryData, createdAt: new Date().toISOString() });
@@ -398,7 +431,12 @@ app.post('/generate-quiz', async (req, res) => {
       const note = await dbGet('notes', noteId);
       if (note) text = note.content;
     }
-    if (!text) return res.status(400).json({ success: false, error: 'No text provided' });
+    if (!text || text.trim().length < 50) {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'Note content is too short to generate a quiz. Please provide at least 50 characters of text.' 
+      });
+    }
     const questions = generateQuizQuestions(text);
     if (questions.length === 0) return res.status(400).json({ success: false, error: 'Not enough content to generate quiz. Please add more text.' });
     const quizId = uuidv4();
@@ -522,18 +560,21 @@ app.get('*', (req, res) => {
   else res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🎓 AI Study Assistant Platform`);
-  console.log(`🚀 Running at: http://localhost:${PORT}`);
-  console.log(`📊 Firestore: ${useFirestore ? 'Connected ✅' : 'Disconnected ❌'}`);
-  console.log(`📊 MongoDB: ${useMongoDB ? 'Connected ✅' : 'Disconnected ❌'}`);
-  console.log(`\n📄 Pages available:`);
-  console.log(`   Landing  → http://localhost:${PORT}/`);
-  console.log(`   Login    → http://localhost:${PORT}/login.html`);
-  console.log(`   Register → http://localhost:${PORT}/register.html`);
-  console.log(`   Upload   → http://localhost:${PORT}/upload.html`);
-  console.log(`   Summary  → http://localhost:${PORT}/summary.html`);
-  console.log(`   Quiz     → http://localhost:${PORT}/quiz.html`);
-  console.log(`   Chatbot  → http://localhost:${PORT}/chatbot.html`);
-  console.log(`   Dashboard→ http://localhost:${PORT}/dashboard.html\n`);
+// Start server after DB init
+initDatabases().then(() => {
+  app.listen(PORT, () => {
+    console.log(`\n🎓 AI Study Assistant Platform`);
+    console.log(`🚀 Running at: http://localhost:${PORT}`);
+    console.log(`📊 Firestore: ${useFirestore ? 'Connected ✅' : 'Disconnected ❌ (Add service-account.json to fix)'}`);
+    console.log(`📊 MongoDB: ${useMongoDB ? 'Connected ✅' : 'Disconnected ❌'}`);
+    console.log(`\n📄 Pages available:`);
+    console.log(`   Landing  → http://localhost:${PORT}/`);
+    console.log(`   Login    → http://localhost:${PORT}/login.html`);
+    console.log(`   Register → http://localhost:${PORT}/register.html`);
+    console.log(`   Upload   → http://localhost:${PORT}/upload.html`);
+    console.log(`   Summary  → http://localhost:${PORT}/summary.html`);
+    console.log(`   Quiz     → http://localhost:${PORT}/quiz.html`);
+    console.log(`   Chatbot  → http://localhost:${PORT}/chatbot.html`);
+    console.log(`   Dashboard→ http://localhost:${PORT}/dashboard.html\n`);
+  });
 });
